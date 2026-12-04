@@ -1,34 +1,52 @@
-# Concordia — Entity Resolution Engine
+# Concordia
 
-A PySpark-based pipeline that reconciles messy customer records across 3 disparate data sources (CRM, Billing, Support) into unified "golden records" using fuzzy matching and rule-based conflict resolution.
+Concordia is an open-source entity resolution and data reconciliation framework built with Python, PySpark, and Spark SQL.
 
-## Problem
-Companies with data spread across multiple systems constantly face mismatches — same customer, different IDs, conflicting records, name variants, and formatting inconsistencies. Concordia solves this automatically.
+It is designed to identify and reconcile records representing the same real-world entity across different data sources, even when the records contain spelling differences, inconsistent formats, missing information, or conflicting values.
 
-## Approach
-1. **Simulate** 3 messy datasets with intentional corruption (nickname swaps, typos, null values, phone formatting differences)
-2. **Block** candidate pairs using Soundex phonetic matching + email prefix to reduce comparisons from 10,000 → 93
-3. **Score** each candidate pair using Jaro-Winkler string similarity
-4. **Resolve** conflicts using weighted scoring (name 60%, email 40%) with a 0.7 threshold
-5. **Produce** a golden record per customer using coalesce-based source priority
+The goal is to make entity resolution reusable and configurable, rather than having to build a separate matching pipeline for every dataset.
 
-## Results
-- 93% reconciliation rate (93/100 customers successfully unified)
-- Reduced candidate comparisons by 99% using blocking
+## What it aims to do
 
-## Tech Stack
-Python, PySpark, Jellyfish, Faker, Pandas
+- Accept two or more DataFrames from different sources.
+- Inspect schemas and map columns with different names to common attributes.
+- Standardise inconsistent data before matching.
+- Generate candidate records using configurable blocking strategies.
+- Identify exact and approximate matches using similarity algorithms.
+- Resolve ambiguous matches and conflicting attribute values.
+- Generate consolidated records, also known as golden records.
+- Evaluate matching results using relevant quality metrics.
 
-## How to Run
-```bash
-git clone https://github.com/yourusername/concordia.git
-cd concordia
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-# Open 01_generate_datasets.ipynb in VS Code and run all cells
-```
+## Technology
 
-## Output
-- `outputs/golden_records.csv` — unified customer records
-- `outputs/match_scores.csv` — all candidate pair scores with similarity scores
+- Python
+- PySpark
+- Apache Spark SQL
+- Databricks
+
+## Project Structure
+
+The project currently contains an initial entity resolution prototype and a separate notebook for developing the universal framework.
+
+The framework is being developed incrementally, with the intention of eventually extracting its components into a reusable Python package.
+
+## Development Status
+
+The initial prototype explores synthetic data generation, Soundex-based blocking, Jaro-Winkler similarity, weighted matching, and golden record creation.
+
+The universal framework is currently under development. Its initial components include DataFrame input management, schema inspection, and column mapping.
+
+Future development will focus on standardisation, candidate generation, matching, reconciliation, and packaging the framework for use in other Spark environments.
+
+## Using Concordia
+
+The long-term goal is to allow users to clone or install Concordia in their own Databricks or Apache Spark environments, connect their DataFrames, configure their matching rules, and run the entity resolution workflow.
+
+Installation instructions and usage examples will be added once the reusable package is ready.
+
+## License
+
+MIT License
+
+## COPYRIGHT
+Copyright © 2026 Sanya Shaikh. All rights reserved.
